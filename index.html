@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon-Pong | Premium Arcade</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏓</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-card">
+        <header>
+            <h2>Neon-Pong <span class="badge">V2.0</span></h2>
+            <div class="score-board">
+                <span id="playerScore">0</span> <span style="color: var(--text-dim); font-size: 0.5em; vertical-align: middle; margin: 0 10px;">VS</span> <span id="aiScore">0</span>
+            </div>
+        </header>
+
+        <div style="position: relative;">
+            <canvas id="pongCanvas" width="600" height="400"></canvas>
+            
+            <div id="gameOverlay" class="game-overlay active">
+                <h1 id="overlayTitle">Neon-Pong</h1>
+                <p id="overlayText">Defeat the AI to reach 7 points!</p>
+                <button onclick="startGame()" class="btn-primary">Start Match</button>
+            </div>
+        </div>
+
+        <div class="controls-hint">
+            Use <span>↑</span> and <span>↓</span> Arrows to Control Paddle
+        </div>
+        
+        <div class="game-actions">
+            <button onclick="resetGame()" class="btn-primary">Restart Match</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

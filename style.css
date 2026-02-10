@@ -1,0 +1,205 @@
+:root {
+    --bg-dark: #0f172a;
+    --neon-primary: #fbbf24;
+    /* Amber */
+    --neon-secondary: #10b981;
+    /* Emerald */
+    --neon-accent: #f59e0b;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --glass: rgba(15, 23, 42, 0.6);
+    --glass-edge: rgba(251, 191, 36, 0.2);
+    --border: rgba(16, 185, 129, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Overlay for readability */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: -1;
+}
+
+/* Removed Cyber Grid for cleaner look with image */
+body::after {
+    display: none;
+}
+
+@keyframes meshFlow {
+    0% {
+        transform: translate(-10%, -10%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(0%, 0%) rotate(10deg);
+    }
+}
+
+.game-card {
+    background: var(--glass);
+    backdrop-filter: blur(25px);
+    padding: 45px;
+    border-radius: 40px;
+    box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.8),
+        inset 0 0 0 1px var(--glass-edge);
+    text-align: center;
+    max-width: 720px;
+    position: relative;
+    border: 1px solid var(--border);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--neon-primary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.badge {
+    background: linear-gradient(90deg, var(--neon-secondary), var(--neon-accent));
+    color: #020617;
+    font-size: 9px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-weight: 800;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.score-board {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+}
+
+#pongCanvas {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    display: block;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.controls-hint {
+    margin: 30px 0;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.controls-hint span {
+    color: var(--neon-primary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-edge);
+}
+
+.game-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--neon-primary), var(--neon-accent));
+    color: #020617;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(251, 191, 36, 0.4);
+    filter: brightness(1.1);
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 40px;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.game-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.game-overlay h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 10px;
+    line-height: 1;
+    background: linear-gradient(to right, var(--neon-primary), var(--neon-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.game-overlay p {
+    color: var(--text-dim);
+    margin-bottom: 35px;
+    font-weight: 600;
+}
