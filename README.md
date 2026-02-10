@@ -2,7 +2,7 @@
 
 # 🏓 Neon-Pong V2.0
 
-[![Neon-Pong Banner](https://images.unsplash.com/photo-1614850523296-e8c041db23c0?q=80&w=2070&auto=format&fit=crop)](file:///e:/Projects/Games/Ping%20Pong/README.md)
+
 
 A premium, state-of-the-art arcade Ping Pong game featuring lush aesthetics, glassmorphism UI, and a challenging AI opponent.
 
@@ -38,3 +38,4 @@ A premium, state-of-the-art arcade Ping Pong game featuring lush aesthetics, gla
 ---
 
 *Designed with ❤️ for premium gaming experiences.*
+
